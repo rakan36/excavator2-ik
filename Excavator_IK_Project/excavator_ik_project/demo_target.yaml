@@ -1,0 +1,9 @@
+trajectory_name: excavator_ik_endpoint
+description: Single local-plane IK endpoint; no collision-free path guarantee.
+joints: [boom, arm, bucket]
+waypoints:
+  - name: ik_target
+    positions:
+      boom: -10.03008192
+      arm: 65.94353199
+      bucket: 90.00000000
