@@ -1,0 +1,64 @@
+{
+  "robot": "excavator",
+  "calibration_status": "provisional_geometry_with_updated_bucket_sensor_scale",
+  "lengths_m": {
+    "boom": 0.26,
+    "arm": 0.13,
+    "bucket": 0.09
+  },
+  "joint_limits_deg": {
+    "boom": [
+      -60.0,
+      5.0
+    ],
+    "arm": [
+      52.0,
+      112.0
+    ],
+    "bucket": [
+      0.0,
+      90.0
+    ]
+  },
+  "signs": {
+    "boom": 1,
+    "arm": -1,
+    "bucket": -1
+  },
+  "offsets_deg": {
+    "boom": 60.0,
+    "arm": 0.0,
+    "bucket": -25.0
+  },
+  "reference_joint_angles_deg": {
+    "boom": -0.52,
+    "arm": 59.44,
+    "bucket": 85.94
+  },
+  "reference_swing_deg": 0.0,
+  "notes": [
+    "Link lengths measured on the robot: boom 26 cm, arm 13 cm, bucket pivot to tooth 9 cm.",
+    "Joint limits from excavator2.yaml in CIC-ConRobotics-2026 (commit 9a84ca9).",
+    "Angle offsets are rounded estimates from side photos of the reference pose, not a precision calibration.",
+    "Reference photos show a boom chord of about 60 degrees, a near-horizontal arm chord, and a bucket pivot-to-tooth vector pointing down and back.",
+    "Signs follow the raise/fold/curl conventions of the excavator controller.",
+    "Coordinates are relative to the boom base pivot, not the track center, table, floor or AprilTag map.",
+    "x is forward and z is upward in the vertical plane of the arm. Swing is not solved.",
+    "Bucket 90 is the calibrated full-curl joint position, not 90 degrees relative to the ground.",
+    "Five ruler measurements were compared with the model: errors 0.61 to 1.63 cm (RMS 1.25 cm) over a small region of the workspace.",
+    "Bucket raw_at_max_angle was changed from 24200 to 23961 to match the measured sensor reading at full curl.",
+    "Bucket scale 3661/3900 keeps the physical angle mapping unchanged at the same raw ADC value after the endpoint change.",
+    "Use this config only with raw_at_min_angle 20300 and raw_at_max_angle 23961. Bucket readings taken with the old endpoint must be multiplied by 3900/3661."
+  ],
+  "joint_scales": {
+    "boom": 1.0,
+    "arm": 1.0,
+    "bucket": 0.9387179487179487
+  },
+  "bucket_sensor_reference": {
+    "raw_at_min_angle": 20300,
+    "old_raw_at_max_angle": 24200,
+    "active_raw_at_max_angle": 23961,
+    "endpoint_status": "Full curl set from measured raw readings; not verified as a geometric right angle"
+  }
+}
